@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Payment App</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fff3e0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .container {
+        background-color: #ffeb3b;
+        border-radius: 15px;
+        padding: 20px;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+    h1 {
+        color: #d32f2f;
+        margin-bottom: 20px;
+    }
+    .card-number {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #000;
+        background: #fff;
+        padding: 10px;
+        border-radius: 8px;
+        user-select: all;
+    }
+    input[type="number"] {
+        padding: 10px;
+        width: 80%;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #d32f2f;
+        font-size: 1rem;
+    }
+    button {
+        background-color: #d32f2f;
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #b71c1c;
+    }
+    .qr-container {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+    canvas {
+        margin: 10px;
+        border: 2px solid #d32f2f;
+        border-radius: 10px;
+    }
+    .qr-label {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Pay Now</h1>
+    <div class="card-number" id="cardNumber">9860 1606 3406 7777</div>
+
+    <input type="number" id="amount" placeholder="Enter amount (UZS)" />
+
+    <button id="copyBtn">Copy Payment Info</button>
+
+    <div class="qr-container">
+        <div>
+            <div class="qr-label">Payme QR</div>
+            <canvas id="paymeQR"></canvas>
+        </div>
+        <div>
+            <div class="qr-label">Click QR</div>
+            <canvas id="clickQR"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+    const cardNumber = "9860160634067777";
+
+    const paymeQR = document.getElementById("paymeQR");
+    const clickQR = document.getElementById("clickQR");
+
+    const amountInput = document.getElementById("amount");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function generateQR() {
+        const amount = amountInput.value || 0;
+        // Payme-style QR text (manual scan)
+        const paymeText = Payme QR\nCard: ${cardNumber}\nAmount: ${amount} UZS;
+        QRCode.toCanvas(paymeQR, paymeText, { width: 150 });
+
+        // Click-style QR text (manual scan)
+        const clickText = Click QR\nCard: ${cardNumber}\nAmount: ${amount} UZS;
+        QRCode.toCanvas(clickQR, clickText, { width: 150 });
+    }
+
+    amountInput.addEventListener("input", generateQR);
+
+    copyBtn.addEventListener("click", () => {
+        const amount = amountInput.value || 0;
+        const text = Card: ${cardNumber}\nAmount: ${amount} UZS\nPay manually via Payme/Click/bank app;
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Payment info copied! Now paste it in your payment app.");
+        });
+    });
+
+    // Initial QR generation
+    generateQR();
+</script>
+
+</body>
+</html>
